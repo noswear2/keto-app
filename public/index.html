@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>בודק קיטו 🥑</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+<div class="bg-blob b1"></div>
+<div class="bg-blob b2"></div>
+
+<div class="container">
+  <header>
+    <div class="logo">בודק <span>קיטו</span> 🥑</div>
+    <p class="subtitle">בדוק אם המזון שלך מתאים לתזונת קיטו — מופעל על ידי AI</p>
+  </header>
+
+  <div class="card main-card">
+    <div class="tabs">
+      <button class="tab active" data-tab="text">🔍 חיפוש מזון</button>
+      <button class="tab" data-tab="ingredients">📋 מרכיבים</button>
+      <button class="tab" data-tab="image">📷 תמונה</button>
+    </div>
+
+    <!-- Text search -->
+    <div class="panel active" id="panel-text">
+      <div class="input-row">
+        <input type="text" id="foodInput" class="main-input" placeholder="אבוקדו, גבינה צהובה, אורז..." dir="rtl" autocomplete="off" />
+        <button class="btn-primary" id="textBtn" onclick="checkFood()">בדוק</button>
+      </div>
+      <div class="suggestions">
+        <span onclick="quickCheck('אבוקדו')">🥑 אבוקדו</span>
+        <span onclick="quickCheck('ביצה')">🥚 ביצה</span>
+        <span onclick="quickCheck('אורז')">🍚 אורז</span>
+        <span onclick="quickCheck('גבינה צהובה')">🧀 גבינה</span>
+        <span onclick="quickCheck('בשר טחון')">🥩 בשר</span>
+        <span onclick="quickCheck('תפוח אדמה')">🥔 תפוח אדמה</span>
+      </div>
+      <div id="textResult"></div>
+    </div>
+
+    <!-- Ingredients -->
+    <div class="panel" id="panel-ingredients">
+      <p class="panel-hint">הדבק את רשימת המרכיבים מהאריזה, או ערכים תזונתיים</p>
+      <textarea id="ingredientsInput" class="textarea" dir="rtl"
+        placeholder="לדוגמה: קמח חיטה, סוכר, שמן דקלים, מלח, חלב...&#10;או: פחמימות 45גרם, סוכרים 12גרם, שומן 8גרם, חלבון 6גרם"></textarea>
+      <button class="btn-primary full" id="ingBtn" onclick="checkIngredients()">נתח מרכיבים</button>
+      <div id="ingredientsResult"></div>
+    </div>
+
+    <!-- Image -->
+    <div class="panel" id="panel-image">
+      <div class="upload-zone" id="uploadZone" onclick="document.getElementById('fileInput').click()"
+        ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)">
+        <div class="upload-icon">📸</div>
+        <div class="upload-text">לחץ לבחירת תמונה או גרור לכאן</div>
+        <div class="upload-sub">תמונת אריזה עם טבלת ערכים תזונתיים</div>
+      </div>
+      <input type="file" id="fileInput" accept="image/*" capture="environment" onchange="handleFile(event)" hidden />
+      <img id="previewImg" class="preview-img" hidden alt="תצוגה מקדימה" />
+      <button class="btn-secondary" id="clearImg" hidden onclick="clearImage()">הסר תמונה ✕</button>
+      <textarea id="imageExtra" class="textarea small" dir="rtl" placeholder="מידע נוסף על המוצר (אופציונלי)"></textarea>
+      <button class="btn-primary full" id="imgBtn" onclick="checkImage()">נתח תמונה</button>
+      <div id="imageResult"></div>
+    </div>
+  </div>
+
+  <!-- History -->
+  <div class="card" id="historyCard" style="display:none">
+    <div class="history-header">
+      <span class="section-label">היסטוריה</span>
+      <button class="btn-ghost" onclick="clearHistory()">נקה</button>
+    </div>
+    <div id="historyList"></div>
+  </div>
+</div>
+
+<script src="/js/app.js"></script>
+</body>
+</html>
